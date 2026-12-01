@@ -18,9 +18,9 @@ main{width:min(100%,1040px);display:grid;grid-template-columns:1fr 1fr;align-ite
 h1{margin:34px 0 0;font-size:clamp(34px,4.2vw,52px);font-weight:700;line-height:1.12;letter-spacing:-.055em}
 h1 span{display:block}
 .actions{display:flex;flex-direction:column;align-items:stretch;gap:25px;width:100%;max-width:430px}
-.telegram{display:flex;align-items:center;justify-content:center;gap:22px;min-height:118px;padding:24px 30px;border-radius:22px;background:#55b9e9;color:#fff;text-decoration:none;box-shadow:0 9px 22px rgba(57,166,218,.14);transition:background .18s ease,transform .18s ease}
-.telegram:hover{background:#43aee2;transform:translateY(-2px);text-decoration:none}
-.telegram svg{width:58px;height:58px;flex:none}
+.telegram{display:flex;align-items:center;justify-content:center;gap:22px;min-height:118px;padding:24px 30px;border-radius:22px;background:linear-gradient(180deg,#2AABEE 0%,#229ED9 100%);color:#fff;text-decoration:none;box-shadow:0 9px 22px rgba(34,158,217,.2);transition:filter .18s ease,transform .18s ease}
+.telegram:hover{filter:brightness(.96);transform:translateY(-2px);text-decoration:none}
+.telegram img{display:block;width:64px;height:64px;flex:none}
 .telegram strong{font-size:clamp(25px,3vw,38px);font-weight:800;letter-spacing:-.035em}
 .documents{display:flex;flex-direction:column;align-items:center;gap:15px}
 .documents a{color:#202020;font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:#9ca3af;text-underline-offset:4px}
@@ -32,7 +32,7 @@ h1 span{display:block}
  h1{margin-top:24px;font-size:clamp(36px,9vw,46px)}
  .actions{gap:23px;margin:0 auto}
  .telegram{min-height:94px;border-radius:18px;gap:17px;padding:18px 22px}
- .telegram svg{width:48px;height:48px}
+ .telegram img{width:54px;height:54px}
  .telegram strong{font-size:30px}
  .documents{gap:14px}
  .documents a{font-size:14px}
@@ -48,7 +48,7 @@ h1 span{display:block}
 </section>
 <section class="actions" aria-label="Ссылки">
 <a class="telegram" href="https://t.me/rnysoschedulebot" target="_blank" rel="noopener noreferrer" aria-label="Открыть RNYSO Schedule Bot в Telegram">
-<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="white" d="M58.2 9.1 49.4 54c-.7 3.2-2.6 4-5.3 2.5L29.5 45.7l-7.1 6.8c-.8.8-1.5 1.5-3.1 1.5l1.1-15.1L47.9 14.4c1.2-1.1-.3-1.7-1.8-.6L9.2 36.9-6.7 32c-3.5-1.1-3.6-3.5.7-5.1L54.2 4.1c2.8-1 5.2.7 4 5z" transform="translate(5 2) scale(.9)"/></svg>
+<img src="telegram-logo.svg" alt="" aria-hidden="true">
 <strong>Telegram</strong>
 </a>
 <nav class="documents" aria-label="Документы">

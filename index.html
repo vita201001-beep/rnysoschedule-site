@@ -1,70 +1,61 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="RNYSO Schedule Bot — сервис расписания репетиций, концертов, поездок и уведомлений об изменениях для участников Российского национального молодёжного симфонического оркестра.">
-  <meta name="theme-color" content="#f4f7fb">
-  <title>RNYSO Schedule Bot — расписание оркестра</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-    :root{color-scheme:light;--ink:#17243b;--muted:#66748a;--blue:#2457a7;--line:#e4eaf2;--page:#f4f7fb}
-    *{box-sizing:border-box}
-    body{margin:0;padding:24px 18px 48px;background:var(--page);color:var(--ink);font-family:'Manrope',Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-    .wrap{max-width:1020px;margin:0 auto}
-    header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 0 28px}
-    .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:15px;font-weight:800;letter-spacing:-.03em}
-    .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--blue);color:white;font-size:19px;font-weight:800}
-    nav{display:flex;gap:22px;flex-wrap:wrap}nav a{font-size:12px;font-weight:700;color:var(--muted)}
-    main{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 18px 55px rgba(27,54,91,.055)}
-    .hero{padding:clamp(36px,7vw,76px);background:linear-gradient(135deg,#fff,#f3f7fd)}
-    .eyebrow{display:inline-block;margin-bottom:20px;padding:6px 11px;border:1px solid #dce6f4;border-radius:30px;background:#f8faff;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    h1{max-width:760px;margin:0;font-size:clamp(36px,6vw,58px);line-height:1.13;letter-spacing:-.055em;font-weight:800}
-    .lead{max-width:700px;margin:22px 0 0;color:#586980;font-size:16px}
-    .section{padding:34px clamp(26px,5vw,58px);border-top:1px solid var(--line)}
-    h2{margin:0 0 18px;font-size:21px;letter-spacing:-.03em}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    article{padding:20px;border:1px solid var(--line);border-radius:12px}
-    h3{margin:0 0 8px;font-size:14px}article p,.section>p{margin:0;color:#526176;font-size:13px}
-    footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px clamp(26px,5vw,58px);border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-    footer p{margin:0}
-    @media(max-width:650px){body{padding:12px 10px 28px}header{align-items:flex-start;padding:8px 2px 18px}.brand{font-size:13px}.mark{width:36px;height:36px}nav{gap:10px;padding-top:8px}nav a{font-size:10px}.hero{padding:38px 24px}.lead{font-size:14px}.grid{grid-template-columns:1fr}.section{padding:28px 24px}h2{font-size:19px}footer{padding:20px 24px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="RNYSO Schedule Bot — Telegram-бот с расписанием Российского национального молодёжного симфонического оркестра.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<title>RNYSO Schedule Bot</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:56px 32px}
+main{width:min(100%,1040px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(48px,8vw,112px)}
+.identity{display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{display:block;width:clamp(180px,23vw,250px);height:auto;filter:drop-shadow(0 7px 3px rgba(0,0,0,.13))}
+h1{margin:34px 0 0;font-size:clamp(34px,4.2vw,52px);font-weight:700;line-height:1.12;letter-spacing:-.055em}
+h1 span{display:block}
+.actions{display:flex;flex-direction:column;align-items:stretch;gap:25px;width:100%;max-width:430px}
+.telegram{display:flex;align-items:center;justify-content:center;gap:22px;min-height:118px;padding:24px 30px;border-radius:22px;background:#55b9e9;color:#fff;text-decoration:none;box-shadow:0 9px 22px rgba(57,166,218,.14);transition:background .18s ease,transform .18s ease}
+.telegram:hover{background:#43aee2;transform:translateY(-2px);text-decoration:none}
+.telegram svg{width:58px;height:58px;flex:none}
+.telegram strong{font-size:clamp(25px,3vw,38px);font-weight:800;letter-spacing:-.035em}
+.documents{display:flex;flex-direction:column;align-items:center;gap:15px}
+.documents a{color:#202020;font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:#9ca3af;text-underline-offset:4px}
+.documents a:hover{color:#258ec5;text-decoration-color:#258ec5}
+@media(max-width:680px){
+ body{padding:42px 24px 52px}
+ main{width:min(100%,430px);grid-template-columns:1fr;gap:34px}
+ .logo{width:clamp(174px,48vw,220px)}
+ h1{margin-top:24px;font-size:clamp(36px,9vw,46px)}
+ .actions{gap:23px;margin:0 auto}
+ .telegram{min-height:94px;border-radius:18px;gap:17px;padding:18px 22px}
+ .telegram svg{width:48px;height:48px}
+ .telegram strong{font-size:30px}
+ .documents{gap:14px}
+ .documents a{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.telegram{transition:none}}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">R</span><span>RNYSO Schedule Bot</span></a>
-    <nav aria-label="Основная навигация">
-      <a href="index.html">Главная</a>
-      <a href="privacy.html">Конфиденциальность</a>
-      <a href="terms.html">Условия</a>
-    </nav>
-  </header>
-  <main>
-    <section class="hero">
-      <span class="eyebrow">Информационный сервис для музыкантов</span>
-      <h1>Расписание оркестра. Всегда под рукой.</h1>
-      <p class="lead">RNYSO Schedule Bot помогает участникам Российского национального молодёжного симфонического оркестра следить за репетициями, концертами, поездками и изменениями в общем календаре.</p>
-    </section>
-    <section class="section">
-      <h2>Возможности сервиса</h2>
-      <div class="grid">
-        <article><h3>Расписание на неделю и месяц</h3><p>Предстоящие мероприятия в удобном формате с группировкой по датам.</p></article>
-        <article><h3>Уведомления об изменениях</h3><p>Сообщения о новых, изменённых и отменённых событиях общего календаря.</p></article>
-        <article><h3>Настройка уведомлений</h3><p>Фильтрация событий по группе инструментов или получение всех уведомлений.</p></article>
-      </div>
-    </section>
-    <section class="section">
-      <h2>Как это работает</h2>
-      <p>Пользователь подключает Google-аккаунт и предоставляет разрешение только на чтение календаря. Бот использует доступ для получения информации из общего календаря оркестра, формирования расписания и отправки уведомлений в Telegram. Сервис не изменяет события календаря.</p>
-    </section>
-    <footer>
-      <p>Независимый неофициальный проект. Не представляет Московскую филармонию.</p>
-      <div><a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Условия использования</a></div>
-    </footer>
-  </main>
-</div>
+<main>
+<section class="identity" aria-label="RNYSO Schedule Bot">
+<img class="logo" src="logo.svg" alt="Логотип RNYSO Schedule Bot">
+<h1><span>RNYSO</span><span>Schedule Bot</span></h1>
+</section>
+<section class="actions" aria-label="Ссылки">
+<a class="telegram" href="https://t.me/rnysoschedulebot" target="_blank" rel="noopener noreferrer" aria-label="Открыть RNYSO Schedule Bot в Telegram">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="white" d="M58.2 9.1 49.4 54c-.7 3.2-2.6 4-5.3 2.5L29.5 45.7l-7.1 6.8c-.8.8-1.5 1.5-3.1 1.5l1.1-15.1L47.9 14.4c1.2-1.1-.3-1.7-1.8-.6L9.2 36.9-6.7 32c-3.5-1.1-3.6-3.5.7-5.1L54.2 4.1c2.8-1 5.2.7 4 5z" transform="translate(5 2) scale(.9)"/></svg>
+<strong>Telegram</strong>
+</a>
+<nav class="documents" aria-label="Документы">
+<a href="privacy.html">Политика конфиденциальности</a>
+<a href="terms.html">Условия использования</a>
+</nav>
+</section>
+</main>
 </body>
 </html>

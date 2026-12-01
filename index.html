@@ -22,6 +22,9 @@ h1 span{display:block}
 .telegram:hover{filter:brightness(.96);transform:translateY(-2px);text-decoration:none}
 .telegram img{display:block;width:58px;height:58px;flex:none}
 .telegram strong{font-size:clamp(22px,2.6vw,29px);font-weight:800;letter-spacing:-.045em;white-space:nowrap}
+.service-info{width:100%;margin-top:2px;padding:0 4px}
+.service-info h2{margin:0 0 8px;color:#26364b;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.service-info p{margin:0;color:#586577;font-size:14px;line-height:1.65;text-align:left}
 .documents{display:flex;flex-direction:column;align-items:center;gap:15px}
 .documents a{color:#202020;font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:#9ca3af;text-underline-offset:4px}
 .documents a:hover{color:#258ec5;text-decoration-color:#258ec5}
@@ -51,6 +54,10 @@ h1 span{display:block}
 <img src="telegram-logo.svg" alt="" aria-hidden="true">
 <strong>Перейти в Telegram</strong>
 </a>
+<section class="service-info" aria-label="О сервисе">
+<h2>О сервисе</h2>
+<p>RNYSO Schedule Bot подключается к Google-аккаунту пользователя, проверяет доступ к общему календарю оркестра и считывает сведения о мероприятиях для последующей фильтрации и автоматической рассылки уведомлений об изменениях пользователям. Доступ используется только для формирования уведомлений. Бот не изменяет события календаря.</p>
+</section>
 <nav class="documents" aria-label="Документы">
 <a href="privacy.html">Политика конфиденциальности</a>
 <a href="terms.html">Условия использования</a>
